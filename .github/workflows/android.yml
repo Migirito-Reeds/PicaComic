@@ -24,6 +24,8 @@ jobs:
           keyAlias=pica
           keyPassword=android123
           PROPS
+      - name: Install CMake 3.10.2
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "cmake;3.10.2.4988404"          
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
